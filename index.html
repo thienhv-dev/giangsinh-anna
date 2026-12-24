@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <title>Quà Giáng sinh tặng mẹ Anna</title>
-<meta name="claude:search" content="Thiệp Giáng sinh tiếng Việt kiểu cuốn truyện tranh vẽ tay, tông đỏ, xanh thông và vàng, có tuyết rơi và nhạc hộp. Người nhận đọc sáu lời cảm ơn kèm tranh, một lá thư của con gửi mẹ, rồi chạm mở một trong hai hộp quà: vòng tay vàng hoặc bao lì xì. Illustrated Christmas e-card, gift picker.">
+<meta name="claude:search" content="Thiệp Giáng sinh tiếng Việt kiểu cuốn truyện tranh vẽ tay, tông đỏ, xanh thông và vàng, có tuyết rơi và nhạc hộp. Người nhận chạm mở bìa thiệp, đọc sáu lời cảm ơn kèm tranh, một lá thư của con gửi mẹ, rồi chạm mở một trong hai hộp quà: vòng tay vàng hoặc bao lì xì. Illustrated Christmas e-card, gift picker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@400;600;700&display=swap">
 <style>
@@ -20,6 +20,29 @@ img{display:block;width:100%;height:auto}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}
 #music{position:fixed;z-index:9;top:12px;right:12px;display:grid;place-items:center;width:50px;height:50px;border:2px solid var(--gold);border-radius:50%;background:#2e0306cc;color:var(--gold);cursor:pointer}
 #music[aria-pressed=true]{background:var(--gold);color:var(--ink)}#music[aria-pressed=true] .off{display:none}
+
+/* The closed card on the table: tap, the cover swings open, music starts, and it zooms into the page. */
+#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#1c0d07;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .9s 1.5s}
+#cover[hidden]{display:none}
+.table{position:absolute;inset:0;object-fit:cover;height:100%;transition:transform 2.4s ease-in}
+@media(orientation:portrait){.table{inset:auto;left:50%;top:50%;width:100vh;height:100vw;width:100lvh;max-width:none;transform:translate(-50%,-50%) rotate(90deg)}}
+.card{position:relative;width:min(80vw,54vh);width:min(80vw,54svh);aspect-ratio:2/3;container-type:inline-size;perspective:1800px;animation:float 5s ease-in-out infinite alternate;transition:scale 1.4s 1.2s cubic-bezier(.6,0,.8,.4)}
+@keyframes float{from{transform:rotate(-1.5deg)}to{transform:rotate(.8deg) translateY(-8px)}}
+.inside,.front{position:absolute;inset:0;border-radius:3cqw;overflow:hidden}
+.inside{box-shadow:0 24px 60px #000c,0 4px 10px #0009}
+.card img{height:100%;object-fit:cover}
+.front{transform-origin:0 50%;transition:transform 1.7s cubic-bezier(.45,.05,.3,1);transform-style:preserve-3d;overflow:visible}
+.front>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front img{border-radius:3cqw}
+.front::after{content:"";position:absolute;inset:0;border-radius:3cqw;background:linear-gradient(90deg,#e8cfa4,#fdf1dc 30%);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front p{position:absolute;left:22%;right:22%;top:24%;height:36%;display:grid;place-content:center;text-align:center;font:700 13cqw/1.12 var(--show);color:#ffe2a0;text-shadow:0 2px 8px #4a0509}
+.front small{display:block;font:italic 5.4cqw/1.4 Lora,Georgia,serif;margin-bottom:2cqw;color:var(--cream)}
+#unwrap{position:absolute;left:50%;top:93.2%;translate:-50% -50%;padding:.42em 1.2em;border:0;border-radius:99px;background:var(--gold);color:var(--ink);font:700 clamp(14px,4.5cqw,19px)/1.3 Lora,Georgia,serif;white-space:nowrap;cursor:pointer;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 6px #f7c76566}to{box-shadow:0 0 34px 6px #f7c765cc}}
+#cover.go{opacity:0;pointer-events:none}
+.go .card{animation-play-state:paused;scale:2.6}.go .front{transform:rotateY(-168deg)}
+.card .bit{top:76%}
+html.shut-in{overflow:hidden}
 
 .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#75080b}
 .hero picture{position:absolute;inset:0}
@@ -84,8 +107,16 @@ footer{background:var(--deep);text-align:center;padding-bottom:clamp(56px,8vw,10
 footer h2,footer p{padding-inline:20px}
 footer p{max-width:36em;margin:18px auto 0;font-size:19px}
 footer strong{font:700 40px var(--show);color:var(--gold)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snow,.bit{display:none}.pic img,.shut{animation:none!important}.js .say,.lid img{transition:none}.js article:not(.in) .say{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.snow,.bit{display:none}.pic img,.shut{animation:none!important}.js .say,.lid img{transition:none}.js article:not(.in) .say{transform:none}.card,#unwrap{animation:none}#cover{transition:opacity .5s}.front,.card{transition:none}.go .card{scale:1}.go .front{transform:none}}
 </style></head><body>
+<div id="cover" hidden>
+<img class="table" src="img/ban.webp" alt="">
+<div class="card">
+<div class="inside"><img src="img/bia-doc.webp" alt=""></div>
+<div class="front"><img src="img/bia-thiep.webp" alt=""><p><small>Gửi em,</small>mẹ của Anna</p><button type="button" id="unwrap">Chạm để mở thiệp</button></div>
+</div>
+</div>
+<script>document.getElementById('cover').hidden=false;document.documentElement.classList.add('shut-in')</script>
 <button type="button" id="music" aria-pressed="false" aria-label="Nhạc Giáng sinh" title="Bật hoặc tắt nhạc"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="6.2" cy="17.5" rx="3.4" ry="2.8" fill="currentColor"/><ellipse cx="17.2" cy="15.5" rx="3.4" ry="2.8" fill="currentColor"/><path class="off" d="M3 3l18 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 
 <audio id="au" src="nhac.mp3" loop preload="auto"></audio>
@@ -95,7 +126,7 @@ footer strong{font:700 40px var(--show);color:var(--gold)}
 <header>
 <h1>Giáng sinh an lành,<br>mẹ của Anna!</h1>
 <p>Cả năm em lo cho hai ba con. Hôm nay, em ngồi xuống đây, để hai ba con nói lời thương em.</p>
-<a class="btn" id="open" href="#cam-on">Mở thiệp và bật nhạc</a>
+<a class="btn" id="open" href="#cam-on">Đọc lời nhắn</a>
 </header>
 </div>
 
@@ -194,7 +225,13 @@ au.addEventListener('play',show);au.addEventListener('pause',show);
 const start=()=>au.play().catch(()=>{});
 const first=e=>{if(off||!au.paused||e.target.closest?.('#music'))return;start()};
 for(const x of ['click','touchend','keydown'])document.addEventListener(x,first);
-$('open').addEventListener('click',()=>{off=false;start()});
+// Opening the card is the tap that lets the browser play sound. The page behind stays unreachable until then.
+const cover=$('cover'),rest=[...document.body.children].filter(e=>e!==cover&&e.tagName!=='SCRIPT');
+rest.forEach(e=>e.inert=true);$('unwrap').focus({preventScroll:true,focusVisible:false});
+cover.addEventListener('click',()=>{if(cover.classList.contains('go'))return;
+start();cover.classList.add('go');document.documentElement.classList.remove('shut-in');rest.forEach(e=>e.inert=false);
+document.querySelector('.card').insertAdjacentHTML('beforeend',Array.from({length:36},(_,n)=>`<i class="bit" style="color:${['#f7c765','#fff1c9','#ff9d5c'][n%3]};--x:${Math.cos(n*.9)*(70+n*6)|0}px;--y:${Math.sin(n*.9)*(70+n*6)-60|0}px"></i>`).join(''));
+setTimeout(()=>{cover.remove();$('open').focus({preventScroll:true,focusVisible:false})},2600)});
 $('music').addEventListener('click',()=>{if(au.paused){off=false;start()}else{off=true;au.pause()}});
 let back=false;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){back=!au.paused;au.pause()}else if(back)start()});
